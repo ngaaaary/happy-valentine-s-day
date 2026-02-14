@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Magazine d'Amour</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(-45deg, #ff99cc, #ff66b2, #ff3366, #cc33ff);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+    h1 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 50px;
+      text-shadow: 2px 2px 6px #000;
+      font-style: italic;
+    }
+    .magazine-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 50px 0;
+      background: rgba(255,255,255,0.15);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .magazine-section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .magazine-section img {
+      width: 45%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #000;
+    }
+    .magazine-text {
+      width: 50%;
+      font-size: 20px;
+      text-align: justify;
+      padding: 0 20px;
+      line-height: 1.8;
+      font-style: italic;
+      text-shadow: 1px 1px 3px #000;
+    }
+    p.bottom {
+      text-align: center;
+      font-size: 30px;
+      margin-top: 60px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+    }
+    button {
+      display: block;
+      margin: 30px auto;
+      font-size: 28px;
+      padding: 15px 35px;
+      border-radius: 15px;
+      background: #ff3366;
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: 2px 2px 10px #000;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ff6699;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Texte en haut -->
+    <h1>Yesss je savais t’allais dire oui 🫶🏽</h1>
+
+    <!-- Magazine avec 8 photos -->
+    <div class="magazine-section">
+      <img src="photo1.jpg" alt="Photo 1">
+      <div class="magazine-text">J’aime ces moments où on peut faire des trucs cons ensemble,🧎🏾‍♂️<br>sans se prendre la tête, juste être nous.</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo2.jpg" alt="Photo 2">
+      <div class="magazine-text">Ce regard qui me fait fondre à chaque fois 💖.<br>J’adore ces moments où je me sens complètement aimé</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo3.jpg" alt="Photo 3">
+      <div class="magazine-text">J’aime quand on est proches comme ça, ✨<br>et qu’on peut juste rester là sans rien faire d’autre.</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo4.jpg" alt="Photo 4">
+      <div class="magazine-text">Sans se soucier des autres.<br>Tant qu’on est nous, c’est tout ce qui compte.</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo5.jpg" alt="Photo 5">
+      <div class="magazine-text">j’avais juste envie que ce moment dure pour toujours ❤️.<br>J’aime quand on est comme ça, proches, simples, juste nous deux.
+</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo6.jpg" alt="Photo 6">
+      <div class="magazine-text">Chaque instant passé avec toi est un trésor 💎.<br>Je veux les garder précieusement pour toujours.</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo7.jpg" alt="Photo 7">
+      <div class="magazine-text">On est juste trop beaux tous les deux 😮‍💨.<br>Ça se voit que tu étais vraiment contente de me voir.</div>
+    </div>
+
+    <div class="magazine-section">
+      <img src="photo8.jpg" alt="Photo 8">
+      <div class="magazine-text">Et si demain tout s’arrêtait...Je saurais que j’ai eu le meilleur moment ❤️.<br>Parce que chaque jour avec toi vaut tout le reste</div>
+    </div>
+
+    <!-- Texte en bas -->
+    <p class="bottom">Maintenant ...</p>
+
+    <!-- Bouton -->
+    <button onclick="window.location.href='surprise.html'">👉 Appuie ici 👈</button>
+  </div>
+</body>
+</html>

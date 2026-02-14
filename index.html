@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(-45deg, #ff99cc, #ff66b2, #ff3366, #cc33ff);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      overflow: hidden;
+      color: white;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .container {
+      border: 4px solid white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 50px auto;
+      width: 70%;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 20px #000;
+      position: relative;
+    }
+    h1 {
+      margin-top: 10px;
+      text-shadow: 2px 2px 5px #000;
+      font-size: 36px;
+    }
+    .subtitle {
+      font-size: 22px;
+      margin-top: 20px;
+      color: #ffe6f2;
+      text-shadow: 1px 1px 3px #000;
+    }
+    .question {
+      font-size: 28px;
+      margin-top: 20px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+    }
+    #character {
+      font-size: 100px;
+      margin: 30px 0;
+    }
+    .buttons {
+      margin-top: 40px;
+      position: relative;
+      height: 120px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 2px 2px 5px #000;
+      border: none;
+      color: white;
+      position: absolute;
+      transition: left 0.4s ease, top 0.4s ease;
+    }
+    #yes {
+      background: #ff3366;
+      left: 30%;
+      top: 20px;
+    }
+    #no {
+      background: #990000;
+      left: 60%;
+      top: 20px;
+    }
+    #footerNote {
+      display: none;
+      margin-top: 40px;
+      font-size: 18px;
+      color: #ffe6f2;
+      text-shadow: 1px 1px 3px #000;
+      font-style: italic;
+    }
+    .emoji {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+    /* Écran de chargement */
+    #loadingScreen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+      padding-top: 40vh;
+      z-index: 9999;
+    }
+    .progress-bar {
+      margin: 20px auto;
+      width: 60%;
+      height: 20px;
+      background: #444;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #ff3366;
+      transition: width 0.2s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hey Aicha !</h1>
+    <p class="subtitle">Babe, j’ai quelque chose d’important à te demander.......</p>
+    <p class="question">Veux-tu être ma Valentine ? 💖</p>
+    <div id="character">😊</div>
+
+    <div class="buttons">
+      <button id="yes">Yes ❤️</button>
+      <button id="no">No 💔</button>
+    </div>
+  </div>
+
+  <!-- Texte hors du cadre -->
+  <p id="footerNote">
+    T’inquiète, le bouton No n’a pas disparu 😏.<br>
+    Je crois qu’il est allergique à ton curseur… il se cache sûrement dans les coins de la page.<br>
+    Si t’as le cardio, cherche encore… mais je te conseille de regarder le Yes 💖 qui te propose de cliquer sur lui 😉
+  </p>
+
+  <!-- Écran de chargement -->
+  <div id="loadingScreen">
+    Veuillez patienter une petite seconde madame,<br>
+    votre réponse est en cours de traitement........ 🥳
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.querySelector(".container");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const footerNote = document.getElementById("footerNote");
+    const loadingScreen = document.getElementById("loadingScreen");
+    const progressBar = document.getElementById("progress");
+
+    const messages = [
+      "T'es sûr ??",
+      "Vraiment ?",
+      "Réfléchis bien !",
+      "Dernière chance !",
+      "Vas-y dis oui !",
+      "Réfléchis encore !!",
+      "💔"
+    ];
+    let index = 0;
+    let noteTimer = null;
+
+    const sound = new Audio("pop.mp3");
+
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+      if (distance < 120) {
+        sound.play();
+        const containerRect = container.getBoundingClientRect();
+        const maxX = containerRect.width - noBtn.offsetWidth - 20;
+        const maxY = containerRect.height - noBtn.offsetHeight - 20;
+
+        let newX = Math.random() * maxX;
+        let newY = Math.random() * maxY;
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+
+        noBtn.textContent = messages[index];
+        index = (index + 1) % messages.length;
+
+        yesBtn.style.left = "50%";
+        yesBtn.style.top = "20px";
+        yesBtn.style.transform = "translateX(-50%) scale(1.3)";
+        yesBtn.textContent = "Clique sur moi 💖";
+
+        if (!noteTimer) {
+          noteTimer = setTimeout(() => {
+            footerNote.style.display = "block";
+          }, 5000);
+        }
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      // Affiche l'écran de chargement
+      loadingScreen.style.display = "block";
+
+      // pluie massive de 🥳
+      const interval = setInterval(() => {
+        let emoji = document.createElement("div");
+        emoji.textContent = "🥳";
+        emoji.classList.add("emoji");
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+      }, 40); // toutes les 40ms un nouvel emoji tombe (très dense)
+
+      // barre de progression
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 2;
+        if (progress > 100) progress = 100;
+        progressBar.style.width = progress + "%";
+      }, 100);
+
+      // arrêt de la pluie après 8 secondes
+      setTimeout(() => {
+        clearInterval(interval);
+        clearInterval(progressInterval);
+        loadingScreen.style.display = "none";
+        window.location.href = "appuie.html";
+      }, 8000);
+    });
+  </script>
+
+  <audio autoplay loop>
+    <source src="musique.mp3" type="audio/mpeg">
+    Ton navigateur ne supporte pas l'audio.
+  </audio>
+</body>
+</html>

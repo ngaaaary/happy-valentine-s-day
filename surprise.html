@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise</title>
+  <style>
+    body {
+      font-family:'Georgia',serif;
+      background:linear-gradient(-45deg,#ff99cc,#ff66b2,#ff3366,#cc33ff);
+      background-size:400% 400%;
+      animation:gradientBG 10s ease infinite;
+      color:#fff;
+      margin:0;
+      padding:0;
+      text-align:center;
+    }
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    .letter {
+      font-size:150px;
+      margin-top:50px;
+      position:relative;
+      display:inline-block;
+      transition: transform 2s ease;
+    }
+    .letter.open {
+      transform: scale(3);
+    }
+    .lock {
+      font-size:60px;
+      position:absolute;
+      top:-20px;
+      right:-40px;
+      color:#ff0000;
+      text-shadow:2px 2px 5px #000;
+    }
+    .quiz {
+      max-width:800px;
+      margin:40px auto;
+      background:rgba(255,255,255,0.1);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 0 20px #000;
+      text-align:left;
+    }
+    .quiz h2 { text-align:center; margin-bottom:20px;}
+    .quiz p { font-size:18px; margin:15px 0;}
+    .quiz input { margin-right:10px;}
+    .quiz button {
+      display:block;
+      margin:20px auto;
+      font-size:24px;
+      padding:15px 40px;
+      border-radius:15px;
+      background:#ff3366;
+      color:white;
+      border:none;
+      cursor:pointer;
+      box-shadow:2px 2px 10px #000;
+      transition:transform 0.3s ease,background 0.3s ease;
+    }
+    .quiz button:hover { transform:scale(1.1); background:#ff6699;}
+    .result {
+      text-align:center;
+      font-size:22px;
+      margin-top:20px;
+      font-weight:bold;
+    }
+    .message {
+      margin-top:20px;
+      font-size:20px;
+      font-style:italic;
+      text-shadow:1px 1px 3px #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Icône lettre avec cadenas -->
+  <div class="letter" id="letter">✉️
+    <div class="lock" id="lock">🔒</div>
+  </div>
+
+  <p class="message">Veuillez passer ce test de quiz madame afin de pouvoir ouvrir la lettre 💌</p>
+
+  <!-- Quiz -->
+  <div class="quiz">
+    <h2>Quiz : Est-ce que tu me connais vraiment ?</h2>
+    <form id="quizForm">
+      <!-- Les 10 questions -->
+      <p>1. Quel est mon plus grand rêve en ce moment ?<br>
+        <input type="radio" name="q1"> Voyager partout<br>
+        <input type="radio" name="q1"> Réussir professionnellement<br>
+        <input type="radio" name="q1"> Être stable et construire quelque chose de solide<br>
+        <input type="radio" name="q1"> Devenir riche rapidement
+      </p>
+      <p>2. Quand je suis stressé, j’ai tendance à :<br>
+        <input type="radio" name="q2"> Parler beaucoup<br>
+        <input type="radio" name="q2"> Me taire et réfléchir seul<br>
+        <input type="radio" name="q2"> M’énerver facilement<br>
+        <input type="radio" name="q2"> Faire comme si tout allait bien
+      </p>
+      <p>3. Ce que j’aime le plus chez toi, c’est :<br>
+        <input type="radio" name="q3"> Ton physique<br>
+        <input type="radio" name="q3"> Ton intelligence<br>
+        <input type="radio" name="q3"> Ton cœur<br>
+        <input type="radio" name="q3"> Ta manière de me comprendre
+      </p>
+      <p>4. Si je suis silencieux longtemps, ça veut dire généralement que :<br>
+        <input type="radio" name="q4"> Je suis fâché<br>
+        <input type="radio" name="q4"> Je suis fatigué<br>
+        <input type="radio" name="q4"> Je réfléchis à beaucoup de choses<br>
+        <input type="radio" name="q4"> Je t’ignore
+      </p>
+      <p>5. Mon plus grand défaut selon moi, c’est :<br>
+        <input type="radio" name="q5"> Je suis trop jaloux<br>
+        <input type="radio" name="q5"> Je suis têtu<br>
+        <input type="radio" name="q5"> Je garde trop de choses pour moi<br>
+        <input type="radio" name="q5"> Je réfléchis trop
+      </p>
+      <p>6. Ce qui me rend vraiment heureux, c’est :<br>
+        <input type="radio" name="q6"> L’argent<br>
+        <input type="radio" name="q6"> Les compliments<br>
+        <input type="radio" name="q6"> Me sentir soutenu<br>
+        <input type="radio" name="q6"> Être tranquille avec la personne que j’aime
+      </p>
+      <p>7. Quand je parle d’avenir, je pense surtout à :<br>
+        <input type="radio" name="q7"> Ma réussite personnelle<br>
+        <input type="radio" name="q7"> Nous deux ensemble<br>
+        <input type="radio" name="q7"> Voyager<br>
+        <input type="radio" name="q7"> Vivre au jour le jour
+      </p>
+      <p>8. Si je devais décrire mon amour en un mot, ce serait :<br>
+        <input type="radio" name="q8"> Intense<br>
+        <input type="radio" name="q8"> Calme<br>
+        <input type="radio" name="q8"> Protecteur<br>
+        <input type="radio" name="q8"> Sincère
+      </p>
+      <p>9. La chose qui me touche le plus chez toi, c’est quand :<br>
+        <input type="radio" name="q9"> Tu me rassures<br>
+        <input type="radio" name="q9"> Tu me défends<br>
+        <input type="radio" name="q9"> Tu prends soin de moi<br>
+        <input type="radio" name="q9"> Tu me dis que tu es fière de moi
+      </p>
+      <p>10. La question la plus importante : Est-ce que je t’aime vraiment ?<br>
+        <input type="radio" name="q10"> Un peu<br>
+        <input type="radio" name="q10"> Beaucoup<br>
+        <input type="radio" name="q10"> Énormément<br>
+        <input type="radio" name="q10"> Plus que tu ne le penses
+      </p>
+      <button type="submit">Valider mes réponses</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("quizForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      let result = document.getElementById("result");
+      let lock = document.getElementById("lock");
+      let letter = document.getElementById("letter");
+
+      // Peu importe les réponses, elle réussit
+      result.textContent = "Bravo 🥳 ! La lettre s’ouvre...";
+      lock.textContent = "";
+      letter.classList.add("open");
+
+      // Après 5 secondes, redirection vers lettre.html
+      setTimeout(()=>{
+        window.location.href = "lettre.html";
+      },5000);
+    });
+  </script>
+</body>
+</html>
